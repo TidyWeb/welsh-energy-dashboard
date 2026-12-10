@@ -1,5 +1,5 @@
 import {defaults, tiers, panelLayout, simulate} from './model.js';
-import {initMap} from './map.js';
+import {initMap} from './map.js?v=20261210-privacy';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];

@@ -4,13 +4,13 @@ This note separates the user’s current provisional property inputs from earlie
 
 ## Property location and roof direction
 
-The current request identifies the planning area as **Borth-y-Gest, North Wales**. The dashboard’s roof geometry and mapped working anchors remain provisional planning assumptions, not measured building corners or a roof-area survey.
+The current request identifies the planning area as **Borth-y-Gest, Snowdonia, North Wales**. The dashboard’s roof geometry and mapped working anchors remain provisional planning assumptions, not measured building corners or a roof-area survey.
 
-Earlier files use two different resource points: NASA POWER uses **Borth-y-Gest area** (village-centre/regional screening), while the saved PVGIS model uses **Borth-y-Gest area** (approximate postcode point). Neither should be presented as a surveyed property position. An earlier Borth-y-Gest area map tab was explicitly identified as incorrect for this project.
+The repository and published interface use only this broad location. House number, street name, postcode and exact property coordinates are omitted. Map markers are approximate and shifted within the Borth-y-Gest area; they do not identify a building or plot boundary.
 
 The existing PVGIS optimum is approximately **38° tilt and 2° PVGIS aspect**, essentially south-facing. PVGIS aspect uses south = 0°, east = −90° and west = +90°; the requested 138° compass bearing corresponds to approximately **−42° PVGIS aspect**. The saved south-facing hourly series is therefore an orientation reference, not a measured or newly queried southeast-facing front-roof series. Any adjustment made for the proposed front roof must be identified as an approximation until PVGIS is rerun for the actual roof and horizon.
 
-Sources: current pasted request, working assumptions; `PROJECT_SUMMARY.md`, “Location and mapping” and “Solar”; `RESOURCES.md`, “Location assumption” and “First PVGIS result for the Borth-y-Gest area area”; `borth_y_gest_data_notes.md`, “Location used”.
+Sources: current pasted request and working assumptions; `PROJECT_SUMMARY.md`, “Location and mapping” and “Solar”; `RESOURCES.md`, “Location assumption” and “PVGIS result”; `borth_y_gest_data_notes.md`, “Location used”.
 
 ## Solar output and the earlier battery model
 
@@ -20,11 +20,11 @@ The long-term PVGIS calculator estimate of approximately 873 kWh/kWp/year uses 2
 
 The earlier model uses the historical PV series as a **perfect forecast**, which is optimistic relative to a real controller. Its assumptions include one **16.08 kWh nominal** battery, a 90% usable window, 95% charge and discharge efficiencies, a provisional 5 kW power limit and a 1 kWh reserve. It values surplus export but does not deliberately discharge the battery during the peak export window. Reported net energy costs exclude standing charge, capital, maintenance, degradation and gas. Any new ASHP scenario must state its heat demand and efficiency assumptions separately; the existing electrical-load scenarios are not evidence of measured ASHP demand.
 
-Sources: `PROJECT_SUMMARY.md`, “Battery candidate” and “First battery/PV model”; `RESOURCES.md`, “First PVGIS result for the Borth-y-Gest area area” and “First hourly model outputs”.
+Sources: `PROJECT_SUMMARY.md`, “Battery candidate” and “First battery/PV model”; `RESOURCES.md`, “PVGIS result for the Borth-y-Gest area”.
 
 ## Tariff snapshot versus future rates
 
-The recorded **15 September 2026** standard Octopus Flux snapshot is for postcode Borth-y-Gest area, region D. Import rates are **16.08p/kWh** from 02:00–05:00 local, **26.79p/kWh** normally, and **37.52p/kWh** from 16:00–19:00. Export rates for those periods are respectively **5.124p**, **10.5442p** and **30.6829p/kWh**. Standing charge is approximately **68p/day**. These are dated planning inputs, not guaranteed future prices or an account-specific offer.
+The recorded **15 September 2026** standard Octopus Flux snapshot is for the Borth-y-Gest planning area (region D). Import rates are **16.08p/kWh** from 02:00–05:00 local, **26.79p/kWh** normally, and **37.52p/kWh** from 16:00–19:00. Export rates for those periods are respectively **5.124p**, **10.5442p** and **30.6829p/kWh**. Standing charge is approximately **68p/day**. These are dated planning inputs, not guaranteed future prices or an account-specific offer.
 
 Standard Flux is the recorded primary solar/battery candidate and is distinct from Intelligent Flux and EV-linked Go products. Export payment must be counted once: a second SEG revenue allowance must not be added to Flux export revenue. Overnight import-to-export comparisons must include losses, household use, power/export constraints and the retained reserve.
 

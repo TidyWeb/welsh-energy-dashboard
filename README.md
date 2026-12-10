@@ -40,7 +40,7 @@ The repository is ready for a static host such as GitHub Pages: serve the whole 
 
 ## Network and privacy
 
-Energy calculations and funding cards use local files. The optional map requests OpenStreetMap or Esri imagery tiles, which requires internet access and exposes ordinary browser request metadata to those providers. Display fonts request Google Fonts; readable local fallbacks are provided. The map retains coordinates and overlays if tiles fail. No telemetry, login or application analytics are installed.
+Energy calculations and funding cards use local files. The optional map requests OpenStreetMap or Esri imagery tiles, which requires internet access and exposes ordinary browser request metadata to those providers. Display fonts request Google Fonts; readable local fallbacks are provided. The map retains approximate, privacy-shifted markers for the Borth-y-Gest planning area in Snowdonia, North Wales; no street address, house number or exact property coordinates are published. Its terrain and sun overlays remain usable if imagery fails. No telemetry, login or application analytics are installed.
 
 Before a public deployment, review [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and imagery provider terms, including attribution and expected traffic. Leaflet use follows its [official guide](https://leafletjs.com/examples/quick-start/). Keep attribution and the included licence.
 

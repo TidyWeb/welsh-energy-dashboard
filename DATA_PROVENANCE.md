@@ -16,9 +16,9 @@ Result-panel labels apply to every figure within the panel. Mixed-evidence compo
 
 Primary file: `pvgis_borth_y_gest_optimal_1kwp_2021_2023.json`, cross-checked against its `.csv`. The compact dashboard profile retains 26,280 hourly output values in Wh for a 1 kWp reference array, covering 2021–2023. Mean annual reference yield is about 908.34 kWh/kWp; the separate long-term calculator figure of about 873 is a different period/result.
 
-The reference is PVGIS 5.3 / SARAH-3 at the old postcode point Borth-y-Gest area, with 38° tilt and 2° PVGIS aspect (182° clockwise from north), free-standing mounting and 14% system loss. That loss is already present; it is not deducted again. See the saved JSON metadata and `RESOURCES.md`.
+The reference is PVGIS 5.3 / SARAH-3 for the Borth-y-Gest area in Snowdonia, North Wales, with 38° tilt and 2° PVGIS aspect (182° clockwise from north), free-standing mounting and 14% system loss. That loss is already present; it is not deducted again. See the saved profile metadata and `RESOURCES.md`.
 
-Current working anchors are A Borth-y-Gest area and B Borth-y-Gest area. The saved profile is not a new simulation at either anchor. Front roof azimuth is tentatively 138° clockwise from north. Rear azimuth 138°/tilt 20° and ground azimuth 180°/tilt 35° are editable assumptions.
+The dashboard map uses approximate, privacy-shifted markers for the Borth-y-Gest area; exact property coordinates are omitted. The saved profile is not a new simulation at the map markers. Front roof azimuth is tentatively 138° clockwise from north. Rear azimuth 138°/tilt 20° and ground azimuth 180°/tilt 35° are editable assumptions.
 
 Per-surface screening multiplier:
 
@@ -72,7 +72,7 @@ The earlier approximately £5,405 kit is a hardware-only historical reference fo
 
 `data/grants.json` is a concise extraction from `GRANTS_AND_FUNDING_RESEARCH.md`, checked there on 16 September 2026. Each card includes scheme, area, possible support, household eligibility status, date, official URL and caveat. None is a confirmed household grant. No grant is subtracted until explicitly enabled in the interface; it then remains labelled possible, not confirmed. Loan proceeds are not grant savings. SEG is not added on top of Flux export, and VAT relief is not added as a cash grant.
 
-Map A/B and LiDAR elevations about 9.56 / 7.28 m come from the current brief. The ~21 m northwest line is not a boundary, surveyed cross-section or roof height. G is an illustrative optional point, not evidence of available land. Street maps and satellite imagery need internet access; neither establishes a boundary or exact roof surface.
+The map retains A/B/G markers for the Borth-y-Gest planning area in Snowdonia, North Wales. Their positions are approximate and shifted for privacy; the terrain line and labels are explanatory only, not a plot boundary, survey or roof footprint.
 
 Sun geometry follows [NOAA general solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), using a fractional-year approximation and explicit UTC input. Outputs are geometric elevation and clockwise-from-north azimuth; no refraction, terrain horizon, shading, cloud or irradiance is implied. It does not change annual solar estimates.
 

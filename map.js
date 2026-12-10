@@ -3,7 +3,7 @@
  * https://gml.noaa.gov/grad/solcalc/solareqns.PDF
  * Fractional-year approximation, UTC input, geometric altitude; no refraction,
  * terrain horizon, trees, roof shading, cloud cover or irradiance prediction.
- * Markers represent supplied working coordinates, not surveyed boundaries.
+ * Markers are approximate and shifted within the Borth-y-Gest area for privacy; they are not surveyed boundaries.
  */
 const A = [52.91561, -4.13725];
 const B = [52.91575, -4.13746];
@@ -58,8 +58,8 @@ export function initMap() {
   const setStatus = message => { if (status) status.textContent = message; };
   if (!host) return { setGround() {}, reset() {} };
   if (!window.L) {
-    host.textContent = 'Map library could not load. Working anchor A: Borth-y-Gest area; rear point B: Borth-y-Gest area. The A–B terrain line is approximately 21 m, from 9.56 m to 7.28 m elevation. These points are not surveyed boundaries.';
-    setStatus('Map unavailable. Coordinate and terrain information is retained above.');
+    host.textContent = 'Map library could not load. The approximate Borth-y-Gest area markers and terrain context are not a survey or property boundary.';
+    setStatus('Map unavailable. The approximate area markers and terrain context are described above.');
     return { setGround() {}, reset() {} };
   }
   const L = window.L;
@@ -67,41 +67,46 @@ export function initMap() {
   host.style.height = '420px';
   host.style.background = '#e7ebe4';
   const map = L.map(host, { scrollWheelZoom: false, maxZoom: 21 }).setView(A, 19);
-  const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxNativeZoom: 19, maxZoom: 21,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  });
   const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxNativeZoom: 19, maxZoom: 21,
     attribution: 'Imagery &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community'
   });
-  const baseMessage = 'A = property/front working anchor · B = rear point. Markers and terrain line are not a surveyed plot boundary.';
-  [street, satellite].forEach(layer => {
+  const baseMessage = 'Approximate A/B/G planning markers for Borth-y-Gest, Snowdonia, North Wales; positions are shifted for privacy and do not mark a surveyed plot boundary.';
+  [satellite].forEach(layer => {
     let tileFailure = false;
     layer.on('loading', () => { tileFailure = false; });
     layer.on('tileerror', () => {
       tileFailure = true;
-      if (map.hasLayer(layer)) setStatus('Some map imagery is unavailable. Markers, terrain line and sun direction still work; try the other map layer. No surveyed plot boundary is shown.');
+      if (map.hasLayer(layer)) setStatus('Satellite imagery is unavailable. Markers, terrain line and sun direction remain; no surveyed plot boundary is shown.');
     });
     layer.on('load', () => { if (!tileFailure && map.hasLayer(layer)) setStatus(baseMessage); });
   });
-  street.addTo(map);
+  satellite.addTo(map);
   setStatus(baseMessage);
   // Expanded text control avoids Leaflet's optional image-based toggle asset.
-  L.control.layers({ 'Street map': street, 'Satellite imagery': satellite }, null,
-    { collapsed: false, position: 'topright' }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 120 }).addTo(map);
   const markerIcon = (letter, color) => L.divIcon({
     className: 'site-point-icon',
     html: `<span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${color};color:white;border:3px solid white;box-shadow:0 2px 9px #0005;font:bold 15px system-ui">${letter}</span>`,
     iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -19]
   });
-  L.marker(A, { icon: markerIcon('A', '#184c40'), title: 'A — property and front working anchor' }).addTo(map)
-    .bindPopup('<strong>A · Property / front working anchor</strong><br>Borth-y-Gest area<br>Reported ground elevation: 9.56 m.<br>Roof orientation, pitch, usable area and shading are planning assumptions, not a roof survey. A is the working anchor, not a building footprint.');
+  L.marker(A, { icon: markerIcon('A', '#184c40'), title: 'A — approximate planning anchor' }).addTo(map)
+    .bindPopup('<strong>A · Approximate planning anchor</strong><br>Approximate area marker; position shifted for privacy.<br>Reported ground elevation: 9.56 m.<br>Position is shifted for privacy. Roof orientation, pitch, usable area and shading are planning assumptions, not a roof survey or building footprint.');
   L.marker(B, { icon: markerIcon('B', '#5f6e7b'), title: 'B — rear terrain point' }).addTo(map)
-    .bindPopup('<strong>B · Rear terrain point</strong><br>Borth-y-Gest area<br>Reported ground elevation: 7.28 m.<br>A–B is approximately 21 m, with a 2.28 m fall. Supplied terrain evidence; not a site survey or plot boundary.');
+    .bindPopup('<strong>B · Approximate rear terrain reference</strong><br>Approximate terrain reference; position shifted for privacy.<br>Reported ground elevation: 7.28 m.<br>A–B is approximately 21 m, with a 2.28 m fall. Supplied terrain evidence; not a site survey or plot boundary.');
   L.polyline([A, B], { color: '#435e50', weight: 3, dashArray: '6 6' }).addTo(map)
     .bindPopup('<strong>A–B terrain reference</strong><br>Approximately 21 m; elevation 9.56 → 7.28 m (fall 2.28 m). This connects two terrain reference points. It does not mark a plot edge.');
+  const placeLabel = [A[0] + 0.00025, A[1]];
+  const placeLeaderEnd = [A[0] + 0.00018, A[1]];
+  L.polyline([A, placeLeaderEnd], {
+    color: '#d9842b', weight: 3, dashArray: '2 6', lineCap: 'round', interactive: false
+  }).addTo(map);
+  const placeLabelIcon = L.divIcon({
+    className: 'site-location-label',
+    html: '<span style="display:inline-block;padding:4px 8px;background:#fff;color:#184c40;border:1px solid #d9842b;border-radius:5px;box-shadow:0 1px 5px #0003;font:700 13px system-ui;white-space:nowrap">Borth-y-Gest</span>',
+    iconSize: [132, 28], iconAnchor: [66, 14]
+  });
+  L.marker(placeLabel, { icon: placeLabelIcon, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
   const groundMarker = L.marker(G, { icon: markerIcon('G', '#ba7531'), title: 'Illustrative ground-array location' })
     .bindPopup('<strong>G · Illustrative ground-array location</strong><br>Position is illustrative only. Space, ownership, access, shading and permissions are unverified. This is not a proposed boundary or a surveyed installation position.');
   const northControl = L.control({ position: 'topleft' });
@@ -216,8 +221,7 @@ export function initMap() {
     },
     reset() {
       stopSunPlayback();
-      if (map.hasLayer(satellite)) map.removeLayer(satellite);
-      if (!map.hasLayer(street)) street.addTo(map);
+      if (!map.hasLayer(satellite)) satellite.addTo(map);
       map.setView(A, 19);
       if (dateInput) dateInput.value = DEFAULT_DATE;
       if (timeInput) timeInput.value = DEFAULT_TIME;
